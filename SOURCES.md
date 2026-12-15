@@ -1,3 +1,10 @@
+## 本轮方法参考
+
+只研究公开工作方法，统一由本地独立实现。未复制项目代码、提示词、示例资产或模板，未运行上游脚本。引用并不表示拥有再分发授权。
+
+- [EvoScientist/EvoSkills](https://github.com/EvoScientist/EvoSkills/blob/3b675e74ec224737fbdb7567bcd3f916418cc805/skills/academic-slides/SKILL.md) · 先明确受众与演讲目标，逐页只保留一个主判断。
+- [yurekami/academic-slides](https://github.com/yurekami/academic-slides/blob/163b4db257bf091c4189df178fc6239153c27038/SKILL.md) · 在缩小和变化的展示尺寸下检查文字是否溢出。
+
 # 来源与复用说明
 
 从作者自己上次提交的同题包保留接口、契约处理、输入检查和文本例子。当前版本自行编写任务模块和重开核验流程。上游资料仅用于阅读方法，无捆绑源码、网页、字体、模板或第三方样图。以下为研究时的固定版本，运行时使用宿主已有库。许可注记只用于指明本次阅读范围。

@@ -6,6 +6,7 @@ def schedule(ir,out,timeline,estimate,cn,en):
     change=p.get('switch_seconds',2);outside=p.get('qa_outside',False)
     require(type(change)==int and 0<=change<60,'invalid Q&A handover time')
     issues=[];pool=[];used=0
+    slow_total=0;slow_required=0
     zh=ir.get('language',ir.get('brief',{}).get('language','zh')).lower().startswith('zh')
     slides=ir['slides'];refs={}
     for i,s in enumerate(slides,1):
@@ -16,7 +17,9 @@ def schedule(ir,out,timeline,estimate,cn,en):
         mapped={k for k in q['evidence_ids'] if any(k in r for r in refs.values())}
         require(all(any(k in refs[j] for j in pages) for k in mapped),'Q&A omits supporting page')
         sec=estimate(q['question'],cn,en)+q['answer_estimate_seconds']+change
-        pool.append(dict(index=i,pages=pages,estimated_s=sec,required=q.get('required',False),question=q['question']))
+        slow=estimate(q['question'],cn*.85,en*.85)+estimate(q['answer'],cn*.85,en*.85)+change
+        if q.get('required'):slow_required+=slow
+        pool.append(dict(slow_estimated_s=slow,index=i,pages=pages,estimated_s=sec,required=q.get('required',False),question=q['question']))
     explicit=sum(t['allocated_s'] for t in timeline if t['role']=='qa')
     limit=reserve or explicit
     for r in sorted(pool,key=lambda r:not r['required']):
@@ -26,6 +29,10 @@ def schedule(ir,out,timeline,estimate,cn,en):
         else:
             r['slot']='backup'
             if r['required']:issues.append(f"required Q{r['index']} exceeds the Q&A budget by {used+r['estimated_s']-limit} s")
+    for v in sorted(pool,key=lambda k:not k['required']):
+        take=v['slot']=='live' and (v['required'] or slow_total+v['slow_estimated_s']<=limit)
+        v['slow_slot']='outside' if outside else ('live' if take else 'backup')
+        if take:slow_total+=v['slow_estimated_s']
     cards=['# '+ir['title'],ir['audience']['role']+' · '+ir['audience'].get('goal','')]
     cuts=[];elapsed=0
     for t,s in zip(timeline,slides):
@@ -43,10 +50,14 @@ def schedule(ir,out,timeline,estimate,cn,en):
         if s.get('transition'):cards.append('→ '+s['transition'])
         if cut:cards.append(('> 赶时间时可略去「' if zh else '> Optional “')+cut+('」' if zh else '”'))
     if pool:cards.append('## '+('问答安排' if zh else 'Q&A'))
+    if pool and not outside:
+        chosen=', '.join('Q'+str(v['index']) for v in pool if v['slow_slot']=='live')
+        cards.append(('慢速时优先保留 ' if zh else 'Keep at slower pace ')+(chosen or '—')+' · '+str(slow_total)+' s')
+        if slow_required>limit:cards.append(('慢速必答预计超时 ' if zh else 'Slow required Q&A exceeds reserve by ')+str(slow_required-limit)+' s')
     for q,v in zip(ir.get('questions',[]),pool):
         title={'live':'现场','backup':'备选','outside':'场外'}[v['slot']] if zh else v['slot']
-        cards.extend([f"### {title} · {v['estimated_s']} s · "+', '.join('p.'+str(j) for j in v['pages']),v['question'],q['answer']])
+        cards.extend([f"### Q{v['index']} · {title} · {v['estimated_s']} s · "+', '.join('p.'+str(j) for j in v['pages']),v['question'],q['answer']])
     (out/'cue_cards.md').write_text('\n\n'.join(cards),encoding='utf8')
-    dump(out/'delivery_plan.json',dict(estimated_only=True,qa_budget_s=limit,qa_live_s=used,qa_spare_s=limit-used,
+    dump(out/'delivery_plan.json',dict(estimated_only=True,slow_qa_live_s=slow_total,slow_required_overrun_s=0 if outside else max(0,slow_required-limit),qa_budget_s=limit,qa_live_s=used,qa_spare_s=limit-used,
         switch_s=change,questions=pool,slow_talk_s_after_cuts=elapsed,slow_overrun_s=max(0,elapsed-round(ir['duration_minutes']*60)+reserve),pages=cuts,issues=issues))
     return issues
