@@ -1,0 +1,7 @@
+{
+  "task":"08-audience-time-constrained-talk",
+  "modes":["generate","adapt"],
+  "require_notes":true,
+  "require_template":false,
+  "require_audience":true
+}

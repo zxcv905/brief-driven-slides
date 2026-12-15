@@ -1,0 +1,23 @@
+{
+  "schema_version":"1.0","mode":"generate","case_id":"synthetic-audience-timed-talk","title":"Synthetic carrier transfer","language":"en",
+  "allow_default_template":true,"output_stem":"deck",
+  "audience":{"role":"Cross-disciplinary researchers","expertise":"Understand experimental comparisons but do not know this synthetic study","language":"en"},
+  "duration_minutes":4,"slide_count":{"min":4,"max":6},
+  "sources":[{"id":"S1","path":"source.txt","sha256":"84abb4b8cd232f822b541153d2f0bdebe36d14858bcd34ffabbb577eeea4ed85"},{"id":"T1","path":"task.md","sha256":"4ff449ac85f6151a298e0e35c1a49a9dbd20f8238b3e271a2f1607c5ac985482"}],
+  "evidence":[
+    {"id":"E-Q","source_id":"S1","locator":{"line_start":2,"line_end":2},"quote":"Does an invented carrier retain more marker units during a fixed transfer?","claim":"The study question compares marker retention by carrier condition.","basis":"explicit"},
+    {"id":"E-M","source_id":"S1","locator":{"line_start":3,"line_end":3},"quote":"Compare carrier and carrier-free conditions at the same stated transfer time; replication and uncertainty are not reported.","claim":"The comparison uses the same transfer time and lacks replication/uncertainty information.","basis":"explicit"},
+    {"id":"E-R","source_id":"S1","locator":{"line_start":4,"line_end":4},"quote":"The carrier condition retains 8 marker units and the carrier-free condition retains 5 marker units.","claim":"The reported raw counts are 8 and 5 marker units.","basis":"explicit"},
+    {"id":"E-C","source_id":"S1","locator":{"line_start":5,"line_end":5},"quote":"The carrier condition has the larger reported count in this synthetic example; no mechanism or statistical significance is established.","claim":"The conclusion is limited to the larger reported count in this example.","basis":"explicit"}
+  ],
+  "style":{"body_font_pt":20,"minimum_body_font_pt":18,"enforce_font_sizes":true},
+  "slides":[
+    {"id":"title","role":"title","title":"Synthetic carrier transfer","layout":"Title Slide","key_message":"One comparison, two raw counts, explicit limits","notes":"For a cross-disciplinary audience, define marker units as the source's raw synthetic count; do not assume prior knowledge of the study.","duration_seconds":30,"evidence_ids":["E-Q"]},
+    {"id":"question","role":"problem","title":"Research question","layout":"Title and Content","key_message":"Compare marker retention under two stated conditions.","bullets":[{"text":"Carrier versus carrier-free during a fixed transfer.","evidence_ids":["E-Q"]}],"notes":"Use plain language and state only the comparison; avoid mechanistic framing.","duration_seconds":40,"evidence_ids":["E-Q"]},
+    {"id":"method","role":"method","title":"Stated method and limits","layout":"Title and Content","key_message":"The common transfer time is reported; replication is not.","bullets":[{"text":"Both conditions use the same stated transfer time.","evidence_ids":["E-M"]},{"text":"Replication and uncertainty are not reported.","evidence_ids":["E-M"]}],"notes":"Emphasize the missing design information because it limits interpretation. Do not invent sample size or variance.","duration_seconds":50,"evidence_ids":["E-M"]},
+    {"id":"result","role":"result","title":"Core reported result","layout":"Title and Content","key_message":"Carrier: 8 units; carrier-free: 5 units.","bullets":[{"text":"These are raw synthetic counts, not an estimated effect size.","evidence_ids":["E-R"]}],"notes":"This is the central result slide. Read both values and units before interpretation.","duration_seconds":45,"evidence_ids":["E-R"]},
+    {"id":"conclusion","role":"conclusion","title":"Bounded conclusion","layout":"Title and Content","key_message":"The carrier condition has the larger reported count here.","bullets":[{"text":"No mechanism, general rule or statistical significance is established.","evidence_ids":["E-C"]}],"notes":"Close the scientific narrative within the synthetic scope. Leave time for the evidence-gap discussion.","duration_seconds":45,"evidence_ids":["E-C"]},
+    {"id":"qa","role":"qa","title":"Q&A: evidence gaps","layout":"Title and Content","key_message":"Which missing measurements would change your interpretation?","bullets":[{"text":"Replication, uncertainty and mechanism remain open.","evidence_ids":["E-M","E-C"]}],"notes":"Invite methodological questions. If asked about significance, state that the supplied material cannot support that analysis.","duration_seconds":30,"evidence_ids":["E-M","E-C"]}
+  ],
+  "uncertainty":[{"element_id":"qa","kind":"scope","detail":"Synthetic raw counts only; replication, uncertainty, mechanism and significance remain unresolved.","blocking":false,"evidence_ids":["E-C","E-M"]}]
+}
